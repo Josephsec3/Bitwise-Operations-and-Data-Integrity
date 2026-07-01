@@ -1,0 +1,7 @@
+class Solution:
+    def minimumFlips(self, n: int) -> int:
+        b=bin(n)[2:]
+        done=0
+        for i in range(len(b)):
+            done+=b[i]!=b[len(b)-i-1]
+        return done
