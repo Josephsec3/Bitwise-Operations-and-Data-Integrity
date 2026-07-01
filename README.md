@@ -1,18 +1,19 @@
-# Bitwise Symmetry Analysis for Data Integrity
+# Python Algorithm Solutions
 
-## 🛡️ Cyber Security & Blue Team Context
-In secure communication and digital forensics, verifying data integrity at the binary level is critical. This Python algorithm analyzes an integer's binary representation to calculate the minimum bit flips required to achieve perfect bit symmetry (palindrome structure). 
+Welcome to my repository dedicated to programming and algorithmic problem-solving! As an aspiring Blue Team cybersecurity specialist, mastering core programming concepts and logic in Python is essential for understanding system behaviors and developing automation tools.
 
-Understanding bit-flipping behavior helps Blue Team analysts comprehend how cryptographic hashes or encrypted packets change when subjected to **Bit-Flipping Attacks** or hardware-level bit rot.
+## 🧩 Problem: Minimum Flips for Binary Palindrome
 
-## 🚀 Key Concepts Explained
-* **Binary Conversion:** Converts integers into raw binary strings (`bin(n)[2:]`).
-* **Symmetry Audit:** Iterates through the bitstream to detect mismatches between mirroring positions.
-* **Mismatch Tracking:** Quantifies the structural deviations, providing a metric for binary consistency.
+### Description
+This specific solution calculates the minimum number of bit flips required to make the binary representation of a given integer `n` symmetric (a palindrome).
 
-## 🛠️ Usage
-To integrate this logic into a larger network packet auditing pipeline:
+### 💻 Python Implementation
 ```python
-sol = Solution()
-result = sol.minimumFlips(25) # Example input
-print(f"[✓] Minimum bit flips required for symmetry: {result}")
+class Solution:
+    def minimumFlips(self, n: int) -> int:
+        b = bin(n)[2:]  # Convert integer to binary string and remove '0b' prefix
+        done = 0
+        for i in range(len(b)):
+            # Compare character from the beginning with the character from the end
+            done += b[i] != b[len(b) - i - 1]
+        return done
